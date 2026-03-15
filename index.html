@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bhavani Trading Co. | Agricultural Merchants & Commission Agents – Nizamabad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green:       #1A6B3A;
+      --green-mid:   #228B4A;
+      --green-light: #2EAD5E;
+      --gold:        #C8861A;
+      --gold-light:  #E8A020;
+      --amber:       #F5C842;
+      --dark:        #0D1410;
+      --dark2:       #131C17;
+      --dark3:       #1B2820;
+      --card:        #1E2E24;
+      --white:       #FFFFFF;
+      --muted:       rgba(255,255,255,0.55);
+      --border:      rgba(46,173,94,0.18);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--white); overflow-x: hidden; }
+
+    /* NAVBAR */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      height: 68px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%;
+      background: rgba(13,20,16,0.95); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo-box {
+      width: 40px; height: 40px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--green-light), var(--green));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Merriweather', serif; font-weight: 900; font-size: 20px; color: #fff;
+    }
+    .nav-brand-text strong { display: block; font-size: 14px; font-weight: 700; line-height: 1.2; }
+    .nav-brand-text small { font-size: 11px; color: var(--muted); letter-spacing: 0.8px; }
+    .nav-links { display: flex; gap: 30px; list-style: none; }
+    .nav-links a { font-size: 13.5px; font-weight: 500; color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-btn { background: var(--green-light) !important; color: #fff !important; padding: 8px 20px !important; border-radius: 7px; font-weight: 600 !important; }
+    .nav-btn:hover { background: var(--green-mid) !important; }
+    .burger { display: none; flex-direction: column; gap: 4px; cursor: pointer; }
+    .burger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; }
+
+    /* HERO */
+    #home {
+      min-height: 100vh; padding: 100px 6% 80px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 100% 50%, rgba(26,107,58,0.18), transparent 60%),
+        radial-gradient(ellipse 40% 50% at 0% 100%, rgba(200,134,26,0.10), transparent 60%),
+        linear-gradient(170deg, #0D1410, #0F1B13);
+    }
+    .hero-dots {
+      position: absolute; inset: 0; z-index: 0; opacity: 0.055;
+      background-image: radial-gradient(circle, #2EAD5E 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-left { position: relative; z-index: 1; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(46,173,94,0.1); border: 1px solid var(--border);
+      padding: 6px 16px; border-radius: 999px; margin-bottom: 28px;
+      font-size: 11.5px; color: #5DD98A; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 600;
+      animation: up 0.7s ease both;
+    }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #5DD98A; animation: blink 2s infinite; }
+    h1 {
+      font-family: 'Merriweather', serif; font-size: clamp(36px, 4.5vw, 64px);
+      font-weight: 900; line-height: 1.1; margin-bottom: 20px;
+      animation: up 0.7s 0.1s ease both;
+    }
+    h1 em { font-style: normal; color: var(--amber); }
+    .hero-desc { font-size: 16px; color: var(--muted); line-height: 1.75; margin-bottom: 36px; animation: up 0.7s 0.2s ease both; max-width: 520px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; animation: up 0.7s 0.3s ease both; }
+    .btn-green {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-light); color: #fff;
+      padding: 13px 28px; border-radius: 8px; font-weight: 600; font-size: 14px;
+      text-decoration: none; transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 20px rgba(46,173,94,0.3);
+    }
+    .btn-green:hover { background: var(--green-mid); transform: translateY(-2px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1.5px solid var(--border); color: var(--white);
+      padding: 13px 28px; border-radius: 8px; font-weight: 500; font-size: 14px;
+      text-decoration: none; transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--green-light); background: rgba(46,173,94,0.08); }
+    .hero-metrics {
+      display: flex; gap: 40px; margin-top: 56px; padding-top: 40px;
+      border-top: 1px solid var(--border); animation: up 0.7s 0.4s ease both;
+    }
+    .metric-val { font-family: 'Merriweather', serif; font-size: 34px; font-weight: 900; color: var(--amber); }
+    .metric-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .hero-right { position: relative; z-index: 1; animation: up 0.7s 0.2s ease both; }
+    .hero-visual-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .hvc {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px 20px; text-align: center;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .hvc:hover { transform: translateY(-5px); border-color: rgba(46,173,94,0.5); }
+    .hvc .icon { font-size: 36px; margin-bottom: 10px; }
+    .hvc h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .hvc p { font-size: 12px; color: var(--muted); }
+    .hvc.featured {
+      background: linear-gradient(135deg, rgba(46,173,94,0.15), rgba(26,107,58,0.08));
+      border-color: rgba(46,173,94,0.4); grid-column: span 2;
+      display: flex; align-items: center; gap: 20px; text-align: left;
+    }
+    .hvc.featured .icon { font-size: 48px; margin: 0; flex-shrink: 0; }
+
+    /* TICKER */
+    .ticker-bar { background: linear-gradient(90deg, var(--green), #1A5C32); padding: 11px 0; overflow: hidden; }
+    .ticker-inner { display: flex; white-space: nowrap; animation: ticker 35s linear infinite; }
+    .ticker-item { padding: 0 48px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.88); }
+    .ticker-item::after { content: '◆'; margin-left: 48px; color: var(--amber); font-size: 9px; }
+
+    /* SECTIONS BASE */
+    .sec-pad { padding: 100px 6%; }
+    .bg2 { background: var(--dark2); }
+    .sec-header { text-align: center; margin-bottom: 64px; }
+    .sec-tag {
+      display: inline-block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--green-light); background: rgba(46,173,94,0.1); border: 1px solid var(--border);
+      padding: 5px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .sec-title {
+      font-family: 'Merriweather', serif; font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 900; line-height: 1.15; margin-bottom: 14px;
+    }
+    .sec-title em { font-style: normal; color: var(--amber); }
+    .sec-sub { font-size: 16px; color: var(--muted); max-width: 540px; margin: 0 auto; line-height: 1.7; }
+
+    /* PRODUCTS */
+    .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .product-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px 24px;
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .product-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--green-light), var(--green));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.4); }
+    .product-card:hover::before { transform: scaleX(1); }
+    .prod-icon { font-size: 40px; margin-bottom: 16px; }
+    .product-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .product-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+    .prod-tag {
+      display: inline-block; margin-top: 14px;
+      font-size: 11px; padding: 4px 12px; border-radius: 999px;
+      background: rgba(46,173,94,0.1); color: var(--green-light); font-weight: 600;
+    }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 44px 36px; position: relative; overflow: hidden;
+    }
+    .about-card-title { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--green-light); margin-bottom: 28px; font-weight: 600; }
+    .leader { display: flex; align-items: center; gap: 16px; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .leader:last-of-type { border-bottom: none; padding-bottom: 0; }
+    .leader-av {
+      width: 54px; height: 54px; border-radius: 14px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--green-light), var(--green));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 700; color: #fff; font-family: 'Merriweather', serif;
+    }
+    .leader-info strong { font-size: 16px; display: block; margin-bottom: 3px; }
+    .leader-info span { font-size: 12px; color: var(--amber); font-weight: 500; letter-spacing: 0.5px; }
+    .card-glow {
+      position: absolute; bottom: -40px; right: -40px; width: 140px; height: 140px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(46,173,94,0.1), transparent 70%);
+    }
+    .pillars { display: flex; flex-direction: column; gap: 18px; margin-top: 32px; }
+    .pillar { display: flex; align-items: flex-start; gap: 14px; }
+    .pillar-icon {
+      width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0;
+      background: rgba(46,173,94,0.1); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .pillar-text strong { display: block; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .pillar-text p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* SERVICES */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px; }
+    .svc-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 36px 30px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .svc-card:hover { transform: translateY(-5px); border-color: rgba(46,173,94,0.45); }
+    .svc-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: rgba(46,173,94,0.1); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 22px;
+    }
+    .svc-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; font-family: 'Merriweather', serif; }
+    .svc-card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    .svc-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 13px; color: var(--green-light); text-decoration: none; font-weight: 600; transition: gap 0.2s; }
+    .svc-link:hover { gap: 10px; }
+
+    /* STATS BAND */
+    .stats-band {
+      padding: 72px 6%;
+      background: linear-gradient(135deg, var(--green) 0%, #124D28 100%);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center;
+    }
+    .band-num { font-family: 'Merriweather', serif; font-size: 44px; font-weight: 900; color: var(--amber); }
+    .band-lbl { font-size: 14px; color: rgba(255,255,255,0.75); margin-top: 8px; }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .cform-wrap h2 { font-family: 'Merriweather', serif; font-size: 32px; font-weight: 900; margin-bottom: 8px; }
+    .cform-wrap .lead { font-size: 15px; color: var(--muted); margin-bottom: 32px; line-height: 1.7; }
+    .cform { display: flex; flex-direction: column; gap: 16px; }
+    .cform-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fg { display: flex; flex-direction: column; gap: 7px; }
+    .fg label { font-size: 12px; color: rgba(255,255,255,0.6); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+    .fg input, .fg textarea, .fg select {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 9px; padding: 12px 15px;
+      color: var(--white); font-family: 'Inter', sans-serif; font-size: 14px;
+      outline: none; transition: border-color 0.2s;
+    }
+    .fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--green-light); }
+    .fg textarea { min-height: 110px; resize: vertical; }
+    .fg select option { background: #1B2820; }
+    .cform-btn {
+      background: var(--green-light); color: #fff; border: none;
+      padding: 14px 28px; border-radius: 9px; font-size: 15px; font-weight: 700;
+      cursor: pointer; font-family: 'Inter', sans-serif;
+      transition: background 0.2s, transform 0.2s; align-self: flex-start;
+      box-shadow: 0 4px 20px rgba(46,173,94,0.3);
+    }
+    .cform-btn:hover { background: var(--green-mid); transform: translateY(-2px); }
+    .ci-stack { display: flex; flex-direction: column; gap: 16px; }
+    .ci-card {
+      display: flex; align-items: center; gap: 16px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px; transition: border-color 0.2s;
+    }
+    .ci-card:hover { border-color: rgba(46,173,94,0.4); }
+    .ci-ic {
+      width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0;
+      background: rgba(46,173,94,0.1); display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .ci-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--green-light); font-weight: 600; }
+    .ci-val { font-size: 15px; font-weight: 600; margin-top: 3px; }
+    .map-box { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); height: 220px; }
+    .map-box iframe { width: 100%; height: 100%; border: none; display: block; }
+    .telugu-box {
+      background: linear-gradient(135deg, rgba(46,173,94,0.07), rgba(26,107,58,0.04));
+      border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    .telugu-box p { font-family: 'Noto Sans Telugu', sans-serif; font-size: 14px; color: rgba(255,255,255,0.65); line-height: 2.2; }
+
+    /* FOOTER */
+    footer { background: #080C09; border-top: 1px solid var(--border); padding: 60px 6% 28px; }
+    .footer-main { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--border); }
+    .footer-about p { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.75; margin-top: 16px; max-width: 280px; }
+    .fcol h5 { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green-light); margin-bottom: 18px; }
+    .fcol ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .fcol ul li a { font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+    .fcol ul li a:hover { color: var(--amber); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.25); }
+    .footer-bottom span { color: var(--amber); }
+    .footer-badge { font-size: 11px; color: rgba(255,255,255,0.2); }
+
+    /* ANIMATIONS */
+    @keyframes up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      #home { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .stats-band { grid-template-columns: 1fr 1fr; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .burger { display: flex; }
+    }
+    @media (max-width: 580px) {
+      .products-grid, .services-grid { grid-template-columns: 1fr; }
+      .cform-row { grid-template-columns: 1fr; }
+      .stats-band { grid-template-columns: 1fr 1fr; gap: 16px; padding: 48px 6%; }
+      .footer-main { grid-template-columns: 1fr; }
+      .hero-metrics { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#home" class="nav-brand">
+    <div class="nav-logo-box">B</div>
+    <div class="nav-brand-text">
+      <strong>Bhavani Trading Co.</strong>
+      <small>Nizamabad · Telangana</small>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact" class="nav-btn">Contact Us</a></li>
+  </ul>
+  <div class="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-left">
+    <div class="hero-pill">
+      <span class="live-dot"></span>
+      Trusted Agricultural Merchants · Nizamabad, T.S.
+    </div>
+    <h1>Connecting Farmers<br/>to Markets with<br/><em>Integrity &amp; Trust</em></h1>
+    <p class="hero-desc">Bhavani Trading Co. is Nizamabad's premier General Merchant and Commission Agent for agricultural commodities — grains, pulses, and spices. Decades of trust, transparent dealings, and unmatched regional expertise.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-green">View Our Products →</a>
+      <a href="#contact" class="btn-ghost">📞 Call Us Now</a>
+    </div>
+    <div class="hero-metrics">
+      <div><div class="metric-val">25+</div><div class="metric-lbl">Years of Trust</div></div>
+      <div><div class="metric-val">500+</div><div class="metric-lbl">Clients Served</div></div>
+      <div><div class="metric-val">1000+</div><div class="metric-lbl">Deals Closed</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual-stack">
+      <div class="hvc featured">
+        <div class="icon">🌾</div>
+        <div><h4>Agricultural Commodities</h4><p>Grains · Pulses · Spices · Wholesale &amp; Commission</p></div>
+      </div>
+      <div class="hvc"><div class="icon">🌽</div><h4>Grains</h4><p>Rice, Maize, Wheat</p></div>
+      <div class="hvc"><div class="icon">🫘</div><h4>Pulses</h4><p>Toor, Chana, Moong</p></div>
+      <div class="hvc"><div class="icon">🌶️</div><h4>Spices</h4><p>Chilli, Turmeric</p></div>
+      <div class="hvc"><div class="icon">⚖️</div><h4>Commission Agent</h4><p>Best price discovery</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <span class="ticker-item">🌾 Agricultural Merchants &amp; Commission Agents</span>
+    <span class="ticker-item">📍 Shradhanand Gunj, Nizamabad, T.S.</span>
+    <span class="ticker-item">👤 Founder: Sirpa Lingam</span>
+    <span class="ticker-item">👤 CEO: Sirpa Rajeshwar</span>
+    <span class="ticker-item">📞 99481 65651 | 98483 95562</span>
+    <span class="ticker-item">🌽 Grains · Pulses · Spices · Wholesale</span>
+    <span class="ticker-item">🌾 Agricultural Merchants &amp; Commission Agents</span>
+    <span class="ticker-item">📍 Shradhanand Gunj, Nizamabad, T.S.</span>
+    <span class="ticker-item">👤 Founder: Sirpa Lingam</span>
+    <span class="ticker-item">👤 CEO: Sirpa Rajeshwar</span>
+    <span class="ticker-item">📞 99481 65651 | 98483 95562</span>
+    <span class="ticker-item">🌽 Grains · Pulses · Spices · Wholesale</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products" class="sec-pad bg2">
+  <div class="sec-header">
+    <div class="sec-tag">What We Trade</div>
+    <h2 class="sec-title">Our Agricultural <em>Product Range</em></h2>
+    <p class="sec-sub">From farm-fresh grains to premium spices — we source, trade, and deliver the finest quality agricultural commodities across Telangana.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="prod-icon">🌾</div>
+      <h3>Paddy / Rice</h3>
+      <p>Premium-grade paddy and processed rice for wholesale buyers and commission trading across the region.</p>
+      <span class="prod-tag">Grains</span>
+    </div>
+    <div class="product-card">
+      <div class="prod-icon">🌽</div>
+      <h3>Maize / Corn</h3>
+      <p>High-quality maize sourced directly from Nizamabad district farmers for feed and food industries.</p>
+      <span class="prod-tag">Grains</span>
+    </div>
+    <div class="product-card">
+      <div class="prod-icon">🫘</div>
+      <h3>Toor Dal</h3>
+      <p>Red gram — the most traded pulse in Telangana. Bulk wholesale and commission trading available.</p>
+      <span class="prod-tag">Pulses</span>
+    </div>
+    <div class="product-card">
+      <div class="prod-icon">🟢</div>
+      <h3>Moong Dal</h3>
+      <p>Green gram traded in large quantities for retail distributors and food processors.</p>
+      <span class="prod-tag">Pulses</span>
+    </div>
+    <div class="product-card">
+      <div class="prod-icon">🌶️</div>
+      <h3>Red Chilli</h3>
+      <p>Telangana's famous Teja and Byadgi varieties — sourced fresh every season for export-quality supply.</p>
+      <span class="prod-tag">Spices</span>
+    </div>
+    <div class="product-card">
+      <div class="prod-icon">🟡</div>
+      <h3>Turmeric</h3>
+      <p>Premium Nizamabad turmeric — one of the world's finest. Bulk supply for manufacturers and exporters.</p>
+      <span class="prod-tag">Spices</span>
+    </div>
+    <div class="product-card">
+      <div class="prod-icon">⚫</div>
+      <h3>Chana Dal</h3>
+      <p>Bengal gram — consistent quality and competitive pricing for bulk wholesale buyers across T.S.</p>
+      <span class="prod-tag">Pulses</span>
+    </div>
+    <div class="product-card">
+      <div class="prod-icon">🌿</div>
+      <h3>Other Spices</h3>
+      <p>Coriander, cumin, fenugreek, and more — traded seasonally as commission and direct sale.</p>
+      <span class="prod-tag">Spices</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec-pad">
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-card-title">Our Leadership Team</div>
+      <div class="leader">
+        <div class="leader-av">SL</div>
+        <div class="leader-info">
+          <strong>Sirpa Lingam</strong>
+          <span>Founder &amp; Chairman</span>
+        </div>
+      </div>
+      <div class="leader">
+        <div class="leader-av">SR</div>
+        <div class="leader-info">
+          <strong>Sirpa Rajeshwar</strong>
+          <span>Chief Executive Officer (CEO)</span>
+        </div>
+      </div>
+      <div style="margin-top:28px; padding-top:24px; border-top:1px solid var(--border);">
+        <div class="sec-tag" style="font-size:10px; margin-bottom:10px;">Our Address</div>
+        <p style="font-size:14px; color:var(--muted); line-height:1.85;">
+          Shradhanand Gunj, Nizamabad<br/>
+          Telangana (T.S.) — 503001<br/>
+          <strong style="color:var(--amber);">📞 99481 65651 / 98483 95562</strong>
+        </p>
+      </div>
+      <div class="card-glow"></div>
+    </div>
+    <div>
+      <div class="sec-tag">Our Story</div>
+      <h2 class="sec-title" style="text-align:left;">Built on Decades of <em>Agricultural Trust</em></h2>
+      <p style="font-size:15px; color:var(--muted); line-height:1.75; margin-bottom:0;">
+        Founded by Sirpa Lingam and led by CEO Sirpa Rajeshwar, Bhavani Trading Co. has been the go-to agricultural merchant and commission agent in Nizamabad for over two decades — rooted in integrity, quality, and community service.
+      </p>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🌱</div>
+          <div class="pillar-text">
+            <strong>Farm-to-Market Pipeline</strong>
+            <p>We connect local farmers directly with bulk buyers, millers, and exporters — ensuring fair prices for all.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">⚖️</div>
+          <div class="pillar-text">
+            <strong>Transparent Commission Trading</strong>
+            <p>Every transaction is conducted with full transparency. No hidden charges, fair price discovery every time.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">📍</div>
+          <div class="pillar-text">
+            <strong>Deep Local Expertise</strong>
+            <p>Based in the heart of Nizamabad's trading hub — Shradhanand Gunj — with decades of market knowledge.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="sec-pad bg2">
+  <div class="sec-header">
+    <div class="sec-tag">Our Services</div>
+    <h2 class="sec-title">How We <em>Serve You</em></h2>
+    <p class="sec-sub">End-to-end agricultural trading services — from sourcing to settlement.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card">
+      <div class="svc-icon">⚖️</div>
+      <h3>Commission Agency</h3>
+      <p>We act as licensed commission agents between farmers and buyers, ensuring the best price discovery and quick settlements for all parties.</p>
+      <a href="#contact" class="svc-link">Get in touch →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🏪</div>
+      <h3>Wholesale Trading</h3>
+      <p>Direct wholesale supply of grains, pulses, and spices at competitive rates. Large volumes handled efficiently with full documentation.</p>
+      <a href="#contact" class="svc-link">Get in touch →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🌾</div>
+      <h3>Farmer Procurement</h3>
+      <p>We procure agricultural produce directly from farmers across Nizamabad district, ensuring fair MSP-linked pricing and timely payment.</p>
+      <a href="#contact" class="svc-link">Get in touch →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🚚</div>
+      <h3>Logistics Coordination</h3>
+      <p>Bulk transportation and logistics management for agricultural commodities within Telangana and neighboring states.</p>
+      <a href="#contact" class="svc-link">Get in touch →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">📊</div>
+      <h3>Market Intelligence</h3>
+      <p>Daily commodity price updates, seasonal trend analysis, and mandi advisory for buyers and sellers in the agri ecosystem.</p>
+      <a href="#contact" class="svc-link">Get in touch →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🤝</div>
+      <h3>Buyer-Seller Matchmaking</h3>
+      <p>We connect verified buyers with quality sellers across Telangana's agricultural network — fast, reliable, and fair.</p>
+      <a href="#contact" class="svc-link">Get in touch →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div><div class="band-num">25+</div><div class="band-lbl">Years in Business</div></div>
+  <div><div class="band-num">500+</div><div class="band-lbl">Happy Clients</div></div>
+  <div><div class="band-num">1000+</div><div class="band-lbl">Deals Completed</div></div>
+  <div><div class="band-num">8+</div><div class="band-lbl">Commodities Traded</div></div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="sec-pad">
+  <div class="contact-grid">
+    <div class="cform-wrap">
+      <div class="sec-tag">Enquire Now</div>
+      <h2>Send Us an <em style="font-style:normal;color:var(--amber);">Enquiry</em></h2>
+      <p class="lead">Looking to buy, sell, or partner? Fill the form and we'll get back to you promptly.</p>
+      <div class="cform">
+        <div class="cform-row">
+          <div class="fg"><label>Full Name</label><input type="text" placeholder="Your full name"/></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" placeholder="Mobile number"/></div>
+        </div>
+        <div class="fg"><label>Email (Optional)</label><input type="email" placeholder="your@email.com"/></div>
+        <div class="fg">
+          <label>Commodity of Interest</label>
+          <select>
+            <option>Paddy / Rice</option>
+            <option>Maize / Corn</option>
+            <option>Toor Dal</option>
+            <option>Moong Dal</option>
+            <option>Chana Dal</option>
+            <option>Red Chilli</option>
+            <option>Turmeric</option>
+            <option>Other Spices</option>
+            <option>Commission Agency Services</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="fg"><label>Message / Requirement</label><textarea placeholder="Tell us your requirement — quantity, quality grade, location, etc."></textarea></div>
+        <button class="cform-btn" onclick="alert('Thank you! We will contact you shortly.\n\n📞 99481 65651\n📞 98483 95562')">Send Enquiry →</button>
+      </div>
+    </div>
+    <div>
+      <div class="sec-tag">Find Us</div>
+      <h2 style="font-family:'Merriweather',serif;font-size:28px;font-weight:900;margin-bottom:24px;">Our <em style="font-style:normal;color:var(--amber);">Location</em></h2>
+      <div class="ci-stack">
+        <div class="ci-card">
+          <div class="ci-ic">📍</div>
+          <div><div class="ci-lbl">Address</div><div class="ci-val">Shradhanand Gunj, Nizamabad, T.S. – 503001</div></div>
+        </div>
+        <div class="ci-card">
+          <div class="ci-ic">📞</div>
+          <div><div class="ci-lbl">Phone</div><div class="ci-val">99481 65651 &nbsp;|&nbsp; 98483 95562</div></div>
+        </div>
+        <div class="ci-card">
+          <div class="ci-ic">🕐</div>
+          <div><div class="ci-lbl">Business Hours</div><div class="ci-val">Monday – Saturday: 9 AM – 7 PM</div></div>
+        </div>
+        <div class="map-box">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3793!2d78.094!3d18.672!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcbf0a15be85e43%3A0x72c6b3c2a89b3f43!2sShradhanand%20Gunj%2C%20Nizamabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="telugu-box">
+          <p>భవాని ట్రేడింగ్ కంపెనీ — నిజామాబాద్ జిల్లాలో వ్యవసాయ ఉత్పత్తుల మొత్తం వర్తకం మరియు కమిషన్ ఏజెంట్ సేవలు అందిస్తున్నాం. ధాన్యాలు, పప్పులు మరియు మసాలాల కోసం మమ్మల్ని సంప్రదించండి.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-about">
+      <div class="nav-brand" style="display:inline-flex;">
+        <div class="nav-logo-box">B</div>
+        <div class="nav-brand-text"><strong>Bhavani Trading Co.</strong><small>Nizamabad · Telangana</small></div>
+      </div>
+      <p>General Merchants &amp; Commission Agents for agricultural commodities — grains, pulses &amp; spices. Trusted by 500+ clients across Nizamabad and Telangana.</p>
+    </div>
+    <div class="fcol">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="#products">Paddy / Rice</a></li>
+        <li><a href="#products">Maize</a></li>
+        <li><a href="#products">Toor Dal</a></li>
+        <li><a href="#products">Red Chilli</a></li>
+        <li><a href="#products">Turmeric</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+919948165651">📞 99481 65651</a></li>
+        <li><a href="tel:+919848395562">📞 98483 95562</a></li>
+        <li><a href="#contact">📍 Shradhanand Gunj</a></li>
+        <li><a href="#contact">Nizamabad, T.S. 503001</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Bhavani Trading Co. All rights reserved. &nbsp;|&nbsp; Founder: <span>Sirpa Lingam</span> &nbsp;|&nbsp; CEO: <span>Sirpa Rajeshwar</span></p>
+    <div class="footer-badge">🌾 Agricultural Merchants &amp; Commission Agents · Nizamabad, T.S.</div>
+  </div>
+</footer>
+
+</body>
+</html>
